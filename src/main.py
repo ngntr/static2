@@ -1,4 +1,4 @@
-#!/usr/bin/ebv python3
+#!/usr/bin/env python3
 from textnode import TextType, TextNode
 
 def main():
