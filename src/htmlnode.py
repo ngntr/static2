@@ -11,10 +11,10 @@ class HTMLNode:
         raise NotImplementedError("This method is not implemented")
 
     def props_to_html(self) -> str:
-        result = ""
+        result = " "
         if self.props:
             for key in self.props:
-                result += f"{key}={self.props[key]} "
+                result += f'{key}="{self.props[key]}" '
             return result[:-1]
         else:
             return ""
@@ -22,4 +22,18 @@ class HTMLNode:
     def __repr__(self) -> str:
         return f"HTMLNode({self.tag}, {self.value}, {self.children}, {self.props})"
 
+class LeafNode(HTMLNode):
+    def __init__(self, tag: str, value: str, props: dict[str, str] = None) -> None:
+        super().__init__(tag = tag, value = value, props = props)
 
+    def to_html(self) -> str | ValueError:
+        if not self.value:
+            raise ValueError("This LeafNode has no value")
+        
+        if not self.tag:
+            return self.value
+
+        return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
+
+    def __repr__(self) -> str:
+        return f"LeafNode({self.tag}, {self.value}, {self.props})"
