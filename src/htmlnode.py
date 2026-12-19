@@ -11,11 +11,11 @@ class HTMLNode:
         raise NotImplementedError("This method is not implemented")
 
     def props_to_html(self) -> str:
-        result = " "
+        result = ""
         if self.props:
             for key in self.props:
-                result += f'{key}="{self.props[key]}" '
-            return result[:-1]
+                result += f' {key}="{self.props[key]}"'
+            return result
         else:
             return ""
 
