@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import unittest
-from htmlnode import HTMLNode, LeafNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 
 
 class TestHTMLNode(unittest.TestCase):
@@ -25,6 +25,26 @@ class TestLeafNode(unittest.TestCase):
     def test_leaf_to_html_a(self):
         node = LeafNode("a", "Test", {"href":"www.google.de", "color":"red"})
         self.assertEqual(node.to_html(), '<a href="www.google.de" color="red">Test</a>')
+
+class TestParentNode(unittest.TestCase):
+
+    def test_to_html_with_children(self):
+        child_node = LeafNode("span", "child")
+        parent_node = ParentNode("div", [child_node])
+        self.assertEqual(parent_node.to_html(), "<div><span>child</span></div>")
+
+
+    def test_to_html_with_grandchildren(self):
+        grandchild_node = LeafNode("b", "grandchild", {"help":"me"})
+        child_node = ParentNode("span", [grandchild_node])
+        parent_node = ParentNode("div", [child_node], {"href":"Test.de"})
+        self.assertEqual(
+            parent_node.to_html(),
+            '<div href="Test.de"><span><b help="me">grandchild</b></span></div>',
+        )
+    def test_value_error(self):
+        self.assertRaises(ValueError, ParentNode("",[LeafNode("a","Test")]).to_html)
+
 
 if __name__ == "__main__":
     unittest.main()
