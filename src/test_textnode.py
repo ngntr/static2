@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import unittest
-from textnode import TextNode, TextType
+from textnode import TextNode, TextType, text_node_to_html_node
 
 
 class TestTextNode(unittest.TestCase):
@@ -33,6 +33,18 @@ class TestTextNode(unittest.TestCase):
         node = TextNode("n", TextType.PLAIN_TEXT,"https://google.de")
         node2 = TextNode("n", TextType.PLAIN_TEXT)
         self.assertNotEqual(node, node2)
+
+    def test_text(self):
+        node = TextNode("This is a text node", TextType.PLAIN_TEXT)
+        html_node = text_node_to_html_node(node)
+        self.assertEqual(html_node.tag, None)
+        self.assertEqual(html_node.value, "This is a text node")
+
+    def test_text_bold(self):
+        node = TextNode("Test",TextType.BOLD_TEXT)
+        html_node = text_node_to_html_node(node)
+        self.assertEqual(html_node.tag, "b")
+        self.assertEqual(html_node.value, "Test")
 
 if __name__ == "__main__":
     unittest.main()
