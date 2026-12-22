@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import unittest
-from textnode import TextNode, TextType, text_node_to_html_node
+from textnode import TextNode, TextType, text_node_to_html_node, split_nodes_delimiter
 
 
 class TestTextNode(unittest.TestCase):
@@ -45,6 +45,19 @@ class TestTextNode(unittest.TestCase):
         html_node = text_node_to_html_node(node)
         self.assertEqual(html_node.tag, "b")
         self.assertEqual(html_node.value, "Test")
+
+    def test_split_by_delimiter(self):
+        node_list = [TextNode("This is a **bold** Test", TextType.PLAIN_TEXT)]
+        result = split_nodes_delimiter(node_list,"**",TextType.BOLD_TEXT)
+        self.assertEqual(len(result), 3)
+        self.assertEqual(result, [TextNode("This is a ", TextType.PLAIN_TEXT), TextNode("bold", TextType.BOLD_TEXT), TextNode(" Test", TextType.PLAIN_TEXT)])
+
+
+
+
+
+
+
 
 if __name__ == "__main__":
     unittest.main()

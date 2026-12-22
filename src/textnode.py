@@ -44,3 +44,26 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
 
         case TextType.IMAGE_OBJECT:
             return LeafNode("img", "", {"src":text_node.url, "alt":text_node.text})
+
+def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
+    result = []
+    for node in old_nodes:
+        split_str = node.text.split(delimiter)
+        for idx in range(len(split_str)):
+            if not idx % 2:
+                result.append(TextNode(split_str[idx], node.text_type))
+            else:
+                result.append(TextNode(split_str[idx], text_type))
+    return result
+
+            
+
+
+
+
+
+
+
+
+
+
