@@ -96,3 +96,11 @@ def text_to_textnode(text: str) -> list[TextNode]:
     link_node = split_nodes_link(code_node)
     image_node = split_nodes_image(link_node)
     return image_node
+
+def markdown_to_blocks(markdown: str) -> list[str]:
+    result = []
+    split_str = markdown.split("\n\n")
+    for string in split_str:
+        if string:
+            result.append(string.strip())
+    return result
