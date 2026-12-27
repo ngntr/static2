@@ -49,6 +49,9 @@ def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: 
     result = []
     for node in old_nodes:
         split_str = node.text.split(delimiter)
+        if len(split_str) == 1:
+            result.append(node)
+            continue
         for idx in range(len(split_str)):
             if not idx % 2:
                 result.append(TextNode(split_str[idx], node.text_type))

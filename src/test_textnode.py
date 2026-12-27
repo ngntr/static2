@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import unittest
-from textnode import TextNode, TextType, text_node_to_html_node, split_nodes_delimiter
+from textnode import TextNode, TextType
+from functions import text_node_to_html_node, split_nodes_delimiter, text_to_textnode
 
 
 class TestTextNode(unittest.TestCase):
@@ -52,9 +53,21 @@ class TestTextNode(unittest.TestCase):
         self.assertEqual(len(result), 3)
         self.assertEqual(result, [TextNode("This is a ", TextType.PLAIN_TEXT), TextNode("bold", TextType.BOLD_TEXT), TextNode(" Test", TextType.PLAIN_TEXT)])
 
-
-
-
+    def test_text_to_node(self):
+        text = "This is **text** with an _italic_ word and a `code block` and an ![obi wan image](https://i.imgur.com/fJRm4Vk.jpeg) and a [link](https://boot.dev)"
+        node_list = [
+                        TextNode("This is ", TextType.PLAIN_TEXT),
+                        TextNode("text", TextType.BOLD_TEXT),
+                        TextNode(" with an ", TextType.PLAIN_TEXT),
+                        TextNode("italic", TextType.ITALIC_TEXT),
+                        TextNode(" word and a ", TextType.PLAIN_TEXT),
+                        TextNode("code block", TextType.CODE_TEXT),
+                        TextNode(" and an ", TextType.PLAIN_TEXT),
+                        TextNode("obi wan image", TextType.IMAGE_OBJECT, "https://i.imgur.com/fJRm4Vk.jpeg"),
+                        TextNode(" and a ", TextType.PLAIN_TEXT),
+                        TextNode("link", TextType.LINK_TEXT, "https://boot.dev"),
+                    ]
+        self.assertEqual(text_to_textnode(text), node_list)
 
 
 
